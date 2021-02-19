@@ -2,7 +2,9 @@ Welcome to the UVC wiki!
 
 For toy example data and usage, please check https://github.com/genetronhealth/example-data/
 
-By default, UVC uses 8 threads, and consumes approximately 2 GB of memory per thread. The speedup should scale linearly with the number of physical CPU cores used for up to 48 cores. The peak memory usage should scale linearly with the number of threads used.
+A docker container for UVC is available at https://quay.io/repository/genetronhealth/gcc-6-3-0-uvc-0-6-0-441a694, where UVC is pre-compiled and pre-installed in the /uvc/ directory in the container.
+
+By default, UVC uses 8 threads, and consumes approximately 2 GB of memory per thread. The speedup should scale linearly with the number of physical CPU cores used for up to 48 cores (the speedup is highly dependeng on hardware architecture and OS detail and should be taken with a grain of salt). The peak memory usage should scale linearly with the number of threads used.
 
 # Prerequisite
 
@@ -58,7 +60,7 @@ In the SAM/BAM format specifications, the CIGAR operation contains only very sim
 3. Let QUAL conforms to the VCF file format specifications. This is actually easy to say but hard to do. Suppose that a variant has a QUAL of 100, what does this mean? It means that we expect to see one false positive variant call that looks similar to this variant out of ten billion genomic positions. In order to be that confident, we really need to perform a lot of simulation, evaluation, etc. to be really sure that the empirical probability matches the QUAL of 100. Hopefully, it turns out that the empirical probability of a variant being false positive at high sequencing depth is inversely proportional to the cube (third power) of variant allele fraction. Therefore, the combination of a binomial model based on base qualities and a cubic-power-law model base on allele fractions is used by UVC to generate QUAL that conforms to the VCF file format specifications. 
 4. Infer from extreme corner cases. Corner cases are often ignored. For example, regions with extremely high sequencing depth are often ignored, regions with extremely low sequencing depth are often ignored, variants with extreme strand bias are often ignored, regions with poor mapping quality are often ignored, reads without unique molecular identifiers (UMIs) are often ignored in a UMI assay, etc. However, UVC has different perspective regarding these outlier corner cases: these corner cases are actually easier to work with because only one variable has a strong effect. For example, at extremely high sequencing depth, base quality and read depth are irrelevant, leaving us with only allele fraction and mapping quality; at low mapping quality, base quality and sequencing depth are all irrelevant, leaving us with allele fraction and mapping quality; etc. Then, we can just combine the equations and formulas derived for these corner cases so that they are applicable to the general case. 
 
-The last design philosophy is especially important because it leads to two important principles in NGS:
+The last design philosophy is especially important because it leads to two important principles in NGS data analysis:
 1. Universality that establishes a one-to-one correspondence between variant allele fraction and probability of the variant being false positive.
 2. Zero-inflated modeling of all NGS biases where zero denotes the frequentist null hypothesis of having no bias and nonzero denotes the Bayesian estimate of having some nonzero bias. 
 
