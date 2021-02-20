@@ -4,14 +4,18 @@ For toy example data and usage, please check https://github.com/genetronhealth/e
 
 A docker container for UVC is available at https://quay.io/repository/genetronhealth/gcc-6-3-0-uvc-0-6-0-441a694, where UVC is pre-compiled and pre-installed in the /uvc/ directory in the container.
 
+The following figure shows the variant-calling pipeline with UVC.
+
+![Variant-calling pipeline with UVC](https://user-images.githubusercontent.com/61487425/108595081-e0586c00-73b8-11eb-86db-c8c35febf623.png)
+
 By default, UVC uses 8 threads, and consumes approximately 2 GB of memory per thread. The speedup should scale linearly with the number of physical CPU cores used for up to 48 cores (the speedup is highly dependent on hardware architecture and OS detail and should be taken with a grain of salt). The peak memory usage should scale linearly with the number of threads used.
 
-# Prerequisite
+# Prerequisites
 
 The input of UVC is a BAM file and the ouput of UVC is a VCF file. 
-Therefore, please make sure that you are familiar with the BAM file specifications at [http://samtools.github.io/hts-specs/SAMv1.pdf](http://samtools.github.io/hts-specs/SAMv1.pdf) and the VCF file format specifications at [https://samtools.github.io/hts-specs/VCFv4.2.pdf](https://samtools.github.io/hts-specs/VCFv4.2.pdf). 
+Therefore, please make sure that you are familiar with the BAM file format specifications at [http://samtools.github.io/hts-specs/SAMv1.pdf](http://samtools.github.io/hts-specs/SAMv1.pdf) and the VCF file format specifications at [https://samtools.github.io/hts-specs/VCFv4.2.pdf](https://samtools.github.io/hts-specs/VCFv4.2.pdf). 
 
-# Command-line parameters.
+# Command-line parameters
 
 If the optional parameter --help is provided to a UVC executable, then UVC prints a help message describing all command-line parameters available. 
 Each parameter is followed by a citation with PMC ID if applicable.
