@@ -4,7 +4,7 @@ For toy example data and usage, please check https://github.com/genetronhealth/e
 
 A docker container for UVC is available at https://quay.io/repository/genetronhealth/gcc-6-3-0-uvc-0-6-0-441a694, where UVC is pre-compiled and pre-installed in the /uvc/ directory in the container.
 
-By default, UVC uses 8 threads, and consumes approximately 2 GB of memory per thread. The speedup should scale linearly with the number of physical CPU cores used for up to 48 cores (the speedup is highly dependeng on hardware architecture and OS detail and should be taken with a grain of salt). The peak memory usage should scale linearly with the number of threads used.
+By default, UVC uses 8 threads, and consumes approximately 2 GB of memory per thread. The speedup should scale linearly with the number of physical CPU cores used for up to 48 cores (the speedup is highly dependent on hardware architecture and OS detail and should be taken with a grain of salt). The peak memory usage should scale linearly with the number of threads used.
 
 # Prerequisite
 
@@ -23,6 +23,7 @@ Here, we will list and describe some important and commonly used parameters.
 - -R region bed file within which variants are called, please make sure that each genomic interval in the bed file is not too big (less than 100,000 bps).
 - -t number of threads to use, each thread uses about 2GB of RAM, and speedup gained by multi-threading may drop if using more than 48 threads depending on the OS and hardware architecture. 
 - --outvar-flag bitwise flag specifying the type of variants to be generated. If the 0x1 bit is set, then UVC generates germline variants denoted by the GERMLINE flag in the INFO field. If the 0x2 bit is set, then UVC generates somatic variants. If the 0x4 bit is set, then UVC generates both germline and somatic variants without considering the germline-vs-somatic origin. Etc. 
+- -q variant-quality threshold below which the variant is not reported in the VCF output. 
 
 Please note that --assay-type and --dedup-flag may be set to override the default for advanced usage.
 
