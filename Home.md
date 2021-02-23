@@ -4,6 +4,8 @@ For toy example data and usage, please check https://github.com/genetronhealth/e
 
 A docker container for UVC is available at https://quay.io/repository/genetronhealth/gcc-6-3-0-uvc-0-6-0-441a694, where UVC is pre-compiled and pre-installed in the /uvc/ directory in the container.
 
+UVC has been extensively evaluated with other variant callers, the repository containing the code and scripts used to evaluate UVC is at https://github.com/genetronhealth/uvc-eval 
+
 The following figure shows the variant-calling pipeline with UVC.
 
 ![Variant-calling pipeline with UVC](https://user-images.githubusercontent.com/61487425/108595081-e0586c00-73b8-11eb-86db-c8c35febf623.png)
